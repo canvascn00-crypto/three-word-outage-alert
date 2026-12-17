@@ -7,6 +7,10 @@ Deterministic, standard-library only, no network access.
 import os
 from pathlib import Path
 
+# Form choice: exactly three punchy words up front ("Prod Is Haunted")
+# carry the joke at a glance, then the parenthetical supplies the
+# concrete, relatable cause — a rollback that revived last week's
+# outage — so the alert reads as both headline and incident report.
 LINE = "Prod Is Haunted (the rollback restored last week's outage)"
 
 
