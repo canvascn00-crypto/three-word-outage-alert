@@ -13,6 +13,9 @@ LINE = "Prod Is Haunted (the rollback restored last week's outage)"
 def main() -> None:
     assert 1 <= len(LINE) <= 140
     assert "\n" not in LINE
+    # Form gate: exactly three words before the parenthetical reason.
+    head, sep, tail = LINE.partition(" (")
+    assert sep and tail.endswith(")") and len(head.split()) == 3
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8", newline="\n") as fh:
